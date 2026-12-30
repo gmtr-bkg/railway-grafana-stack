@@ -1,6 +1,8 @@
-ARG VERSION=11.5.2
+# GMTR-1031: pinned. `grafana/grafana-oss` has no tag from 13.0.15 on, new releases are only in
+# `grafana/grafana`. A Railway variable named VERSION overrides this ARG, keep it equal or unset.
+ARG VERSION=13.3.4
 
-FROM grafana/grafana-oss:${VERSION}
+FROM grafana/grafana:${VERSION}
 
 # copy the datasources and dashboards
 COPY datasources /etc/grafana/provisioning/datasources
